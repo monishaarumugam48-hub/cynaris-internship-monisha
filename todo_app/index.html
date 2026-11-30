@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A dynamic to-do list built with JavaScript DOM manipulation and localStorage.">
+    <title>To-Do App | DOM Manipulation</title>
+
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../advanced_styles.css">
+    <link rel="stylesheet" href="todo.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="../index.html" class="logo">My Website</a>
+
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#features">Features</a></li>
+                <li><a href="../index.html#js-fundamentals">JavaScript</a></li>
+                <li><a href="index.html" aria-current="page">To-Do App</a></li>
+            </ul>
+
+            <button id="themeBtn" type="button">Change Theme</button>
+        </nav>
+    </header>
+
+    <main class="container todo-page">
+        <section class="todo-card" aria-labelledby="todoTitle">
+
+            <header class="section-header">
+        
+                <h1 id="todoTitle">Dynamic To-Do List</h1>
+            </header>
+
+            <form id="todoForm" class="todo-form" autocomplete="off">
+                <label for="todoInput" class="visually-hidden">New task</label>
+                <input type="text" id="todoInput" placeholder="What do you need to do?" maxlength="100">
+                <button type="submit" class="add-btn">Add</button>
+            </form>
+
+            <p id="formError" class="form-error" role="alert"></p>
+
+            <div class="todo-toolbar">
+                <p id="todoCount" class="todo-count" aria-live="polite"></p>
+
+                <div id="filterBar" class="filter-bar" role="group" aria-label="Filter tasks">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+                    <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                </div>
+
+                <button type="button" id="clearCompleted" class="clear-btn">Clear Completed</button>
+            </div>
+
+            <ul id="todoList" class="todo-list"></ul>
+
+            <p id="emptyMessage" class="empty-message" aria-live="polite"></p>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; 2026 My HTML5 Website</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
