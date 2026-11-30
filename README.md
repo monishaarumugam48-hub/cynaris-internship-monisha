@@ -7,21 +7,21 @@ This repository contains my internship tasks and daily activities.
 - HTML
 - CSS
 - JavaScript
+- Advanced CSS
 - Git
 - GitHub
 
 ## Internship Tasks
-- Week 1 - Day 5
 - HTML structure
 - CSS styling
 - JavaScript functionality
-- Responsive design and Media queries
-- Git workflow
-
-## Author
-Monisha
-- Responsive Design and Media Queries
 - Git and GitHub workflow
+- Responsive design
+- Git workflow
+- Responsive Design 
+- JavaScript Fundamentals
+- DOM Manipulation
+- TODO task
 
 ## Author
 Monisha
