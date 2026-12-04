@@ -1,67 +1,84 @@
-const company = "Cynaris Solutions";
-let internName = "Monisha";
+ (() => {
+    "use strict";
 
-console.log('Welcome to ${company}, ${internName}!');
+    const THEME_KEY = "site.theme";
 
-console.log("Welcome to my HTML5 Responsive Website!");
+    /* ---------- localStorage helpers (safe) ---------- */
+    const readStorage = (key) => {
+        try {
+            return localStorage.getItem(key);
+        } catch (error) {
+            return null;
+        }
+    };
 
-const heading = document.querySelector(".site-header h1");
+    const writeStorage = (key, value) => {
+        try {
+            localStorage.setItem(key, value);
+        } catch (error) {
+            console.error("Storage write failed:", error);
+        }
+    };
 
-console.log(heading.textContent);
+    /* ---------- THEME (runs first, so nothing can block it) ---------- */
+    if (readStorage(THEME_KEY) === "dark") {
+        document.body.classList.add("dark-theme");
+    }
 
-const skills = ["HTML", "CSS", "JavaScript"];
+    const themeBtn = document.getElementById("themeBtn");
 
-const [firstSkill, secondSkill, thirdSkill] = skills;
+    if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+            const isDark = document.body.classList.toggle("dark-theme");
+            writeStorage(THEME_KEY, isDark ? "dark" : "light");
+        });
+    } else {
+        console.warn("Theme button (#themeBtn) not found on this page.");
+    }
 
-console.log(firstSkill, secondSkill, thirdSkill);
+   
+    const company = "Cynaris Solutions";
+    const internName = "Monisha";
 
-const intern = {
-    name: "Monisha",
-    role: "Full Stack Developer Intern",
-    location: "Bengaluru"
-};
+    console.log(`Welcome to ${company}, ${internName}!`);
+    console.log("Welcome to my HTML5 Responsive Website!");
 
-const { name, role, location } = intern;
+    const heading = document.querySelector(".hero h1");
+    if (heading) {
+        console.log(heading.textContent);
+    }
 
-console.log(name, role, location);
+    // Array destructuring
+    const skills = ["HTML", "CSS", "JavaScript"];
+    const [firstSkill, secondSkill, thirdSkill] = skills;
+    console.log(firstSkill, secondSkill, thirdSkill);
 
-const greet = (name) => {
-    return 'Hello ${name}, welcome! ';
-};
+    // Object destructuring (renamed to avoid clashing with window.name / window.location)
+    const intern = {
+        name: "Monisha",
+        role: "Full Stack Developer Intern",
+        location: "Bengaluru"
+    };
+    const { name: internFullName, role, location: city } = intern;
+    console.log(internFullName, role, city);
 
-console.log(greet("Monisha"));
+    // Arrow function
+    const greet = (name) => `Hello ${name}, welcome!`;
+    console.log(greet("Monisha"));
 
-const numbers = [10, 20, 30, 40, 50];
+    // filter, map, reduce
+    const numbers = [10, 20, 30, 40, 50];
+    console.log("Filtered:", numbers.filter((num) => num > 20));
+    console.log("Mapped:", numbers.map((num) => num * 2));
+    console.log("Total:", numbers.reduce((sum, num) => sum + num, 0));
 
-// Filter
-const filteredNumbers = numbers.filter(num => num > 20);
+    // Greeting button
+    const button = document.querySelector("#greetingButton");
+    const message = document.querySelector("#greetingMessage");
 
-console.log("Filtered:", filteredNumbers);
-
-// Map
-const mappedNumbers = numbers.map(num => num * 2);
-
-console.log("Mapped:", mappedNumbers);
-
-// Reduce
-const total = numbers.reduce((sum, num) => sum + num, 0);
-
-console.log("Total:", total);
-
-const button = document.querySelector("#greetingButton");
-
-const message = document.querySelector("#greetingMessage");
-
-button.addEventListener("click", () => {
-
-    message.textContent = greet("Monisha");
-
-});
-
-const themeBtn = document.getElementById("themeBtn");
-
-themeBtn.addEventListener("click", function () {
-
-    document.body.classList.toggle("dark-theme");
-
-});                                                                                                         
+    if (button && message) {
+        button.addEventListener("click", () => {
+            message.textContent = greet("Monisha");
+        });
+    }
+})();                                                                                                      
