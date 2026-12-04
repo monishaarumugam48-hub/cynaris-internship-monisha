@@ -1,41 +1,181 @@
-
-
-/* Light Theme */
+/* =====================================================
+   THEME COLORS (light is the default)
+   ===================================================== */
 :root {
     --bg-color: #ffffff;
     --text-color: #222222;
+    --muted-color: #666666;
     --primary-color: #007bff;
-    --navbar-color: #000000;
     --card-bg: #f2f2f2;
+    --section-alt-bg: #f2f2f2;
+    --border-color: #94a3b8;
+    --hero-from: #e0f2fe;
+    --hero-to: #dbeafe;
+    --hero-text: #222222;
+    --nav-bg: #282a35;
+    --footer-bg: #222222;
+    --input-bg: #ffffff;
+    --tag-bg: #ffffff;
+    --tag-text: #222222;
+    --navbar-color: #282a35;
+    color-scheme: light;
 }
 
-/* Dark Theme */
 .dark-theme {
-    --bg-color: #222222;
-    --text-color: #ffffff;
+    --bg-color: #121212;
+    --text-color: #f1f5f9;
+    --muted-color: #a1a1aa;
     --primary-color: #00bcd4;
-    --navbar-color: #111111;
-    --card-bg: #333333;
+    --card-bg: #1e1e1e;
+    --section-alt-bg: #181818;
+    --border-color: #3f3f46;
+    --hero-from: #0f172a;
+    --hero-to: #1e293b;
+    --hero-text: #f1f5f9;
+    --nav-bg: #0b0b0b;
+    --footer-bg: #0b0b0b;
+    --input-bg: #262626;
+    --tag-bg: #262626;
+    --tag-text: #f1f5f9;
+    --navbar-color: #0b0b0b;
+    color-scheme: dark;
 }
 
-/* Apply Theme */
+/* =====================================================
+   WHOLE PAGE
+   ===================================================== */
+html,
 body {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background-color: var(--bg-color);
+}
+
+body {
+    min-height: 100vh;
     background-color: var(--bg-color);
     color: var(--text-color);
-    transition: background-color 0.5s, color 0.5s;
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-/* Sticky navbar (header stays at the top while scrolling) */
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+/* Everything that had a fixed color now follows the theme */
+.hero {
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    color: var(--hero-text);
 }
 
-/* Theme Button */
+.testimonials,
+.js-section {
+    background-color: var(--section-alt-bg);
+}
+
+.testimonial {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.card,
+.todo-card,
+.quiz-card,
+.php-card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.card-content h2,
+.card-content h3 {
+    color: var(--text-color);
+}
+
+.subtitle,
+.author,
+.question-meta,
+.empty-message,
+.hint {
+    color: var(--muted-color);
+}
+
+.category {
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+}
+
+/* Form controls */
+input,
+select,
+textarea {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted-color);
+}
+
+.todo-item,
+.answer-btn,
+.output-box,
+.output {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+.php-table th,
+.php-table td,
+.answer-btn,
+.filter-btn,
+.clear-btn {
+    border-color: var(--border-color);
+}
+
+.filter-btn,
+.clear-btn {
+    color: var(--text-color);
+}
+
+.filter-btn.active {
+    color: #ffffff;
+}
+
+.answer-btn.correct,
+.answer-btn.wrong {
+    color: #ffffff;
+}
+
+/* Footer */
+.site-footer,
+footer.site-footer {
+    background-color: var(--footer-bg);
+    color: #ffffff;
+}
+
+/* Keep the quiz progress track visible in dark mode */
+.dark-theme .progress-track {
+    background-color: #3f3f46;
+}
+
+/* Soft alerts in dark mode */
+.dark-theme .alert-error {
+    background-color: #450a0a;
+    color: #fecaca;
+}
+
+.dark-theme .alert-success {
+    background-color: #052e16;
+    color: #bbf7d0;
+}
+
+/* =====================================================
+   THEME BUTTON
+   ===================================================== */
 #themeBtn {
     background-color: var(--primary-color);
-    color: white;
+    color: #ffffff;
     padding: 0.6rem 1.2rem;
     border: none;
     border-radius: 5px;
@@ -47,19 +187,99 @@ button:hover,
     opacity: 0.8;
 }
 
-/* Stars around section titles */
+/* =====================================================
+   NAVBAR: W3Schools style, ONE straight line
+   ===================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--nav-bg);
+}
+
+.site-header .navbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    min-height: 3.4rem;
+    background-color: var(--nav-bg);
+    color: #ffffff;
+}
+
+.site-header .navbar .logo {
+    flex: 0 0 auto;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #04aa6d;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-header .navbar .nav-links {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.site-header .navbar .nav-links::-webkit-scrollbar {
+    display: none;
+}
+
+.site-header .navbar .nav-links li {
+    list-style: none;
+    flex: 0 0 auto;
+}
+
+.site-header .navbar .nav-links a {
+    display: block;
+    padding: 1.1rem 1rem;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.site-header .navbar .nav-links a:hover {
+    background-color: #ffffff;
+    color: #282a35;
+}
+
+.site-header .navbar .nav-links a[aria-current="page"] {
+    background-color: #04aa6d;
+    color: #ffffff;
+}
+
+.site-header .navbar #themeBtn {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   DECORATIONS
+   ===================================================== */
 .section-header h2::before { content: "★ "; color: orange; }
 .section-header h2::after  { content: " ★"; color: orange; }
 
-.heading::before {
-    content: "★ ";
-    color: orange;
-}
-
-.heading::after {
-    content: " ★";
-    color: orange;
-}
+.heading::before { content: "★ "; color: orange; }
+.heading::after  { content: " ★"; color: orange; }
 
 /* Spinner animation */
 .spinner {
@@ -77,7 +297,7 @@ button:hover,
     to   { transform: rotate(360deg); }
 }
 
-/* Progress bar animation (optional, reuse where needed) */
+/* Progress bar animation */
 .progress-container {
     width: 300px;
     max-width: 100%;
