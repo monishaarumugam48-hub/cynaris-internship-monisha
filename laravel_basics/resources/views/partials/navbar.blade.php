@@ -1,0 +1,15 @@
+<header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="{{ route('home') }}" class="logo">Laravel Basics</a>
+
+        <ul class="nav-links">
+            <li><a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a></li>
+            <li><a href="{{ route('about') }}" @if (request()->routeIs('about')) aria-current="page" @endif>About</a></li>
+            <li><a href="{{ route('courses') }}" @if (request()->routeIs('courses')) aria-current="page" @endif>Courses</a></li>
+            <li><a href="{{ route('contact.show') }}" @if (request()->routeIs('contact.*')) aria-current="page" @endif>Contact</a></li>
+                        <li><a href="{{ route('articles.index') }}" @if (request()->routeIs('articles.*')) aria-current="page" @endif>Articles</a></li>
+        </ul>
+
+        <button id="themeBtn" type="button">Change Theme</button>
+    </nav>
+</header>
