@@ -1,9 +1,69 @@
-@import 'tailwindcss';
+/* ---------- Day 3: Articles (CRUD) ---------- */
+.meta {
+    color: var(--muted-color);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #ffffff;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+.badge-published { background-color: #16a34a; }
+.badge-draft     { background-color: #d97706; }
+
+.article-body {
+    white-space: pre-line;
+    margin: 0.8rem 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.btn-small {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+/* ---------- Day 4: tables ---------- */
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+    padding: 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.table th {
+    background-color: var(--card-bg);
 }
