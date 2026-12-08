@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\DbDemoController;
+use App\Http\Controllers\PostController;
 
 // 1. GET  /                  home
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -29,3 +30,5 @@ Route::get('/contact/thanks', [ContactController::class, 'thanks'])->name('conta
 Route::resource('articles', ArticleController::class);
 
 Route::get('/db-demo', [DbDemoController::class, 'index'])->name('db.demo');
+
+Route::resource('posts', PostController::class);

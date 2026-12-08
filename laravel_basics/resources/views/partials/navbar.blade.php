@@ -9,6 +9,7 @@
             <li><a href="{{ route('contact.show') }}" @if (request()->routeIs('contact.*')) aria-current="page" @endif>Contact</a></li>
                         <li><a href="{{ route('articles.index') }}" @if (request()->routeIs('articles.*')) aria-current="page" @endif>Articles</a></li>
                                     <li><a href="{{ route('db.demo') }}" @if (request()->routeIs('db.demo')) aria-current="page" @endif>DB Demo</a></li>
+                                                <li><a href="{{ route('posts.index') }}" @if (request()->routeIs('posts.*')) aria-current="page" @endif>Blog</a></li>
         </ul>
 
         <button id="themeBtn" type="button">Change Theme</button>
