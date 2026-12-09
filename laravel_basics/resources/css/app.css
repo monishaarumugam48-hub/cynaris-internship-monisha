@@ -139,3 +139,26 @@ a.page-item:hover {
         align-items: center;
     }
 }
+
+/* ---------- Day 1 (Week 4): auth links in the navbar ---------- */
+.nav-form {
+    margin: 0;
+}
+
+.nav-logout {
+    padding: 1.1rem 1rem;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    background-color: #ffffff;
+    color: #282a35;
+    opacity: 1;
+}

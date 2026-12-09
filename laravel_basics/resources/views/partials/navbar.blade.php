@@ -10,6 +10,20 @@
                         <li><a href="{{ route('articles.index') }}" @if (request()->routeIs('articles.*')) aria-current="page" @endif>Articles</a></li>
                                     <li><a href="{{ route('db.demo') }}" @if (request()->routeIs('db.demo')) aria-current="page" @endif>DB Demo</a></li>
                                                 <li><a href="{{ route('posts.index') }}" @if (request()->routeIs('posts.*')) aria-current="page" @endif>Blog</a></li>
+                                                            @guest
+                <li><a href="{{ route('login') }}">Login</a></li>
+                <li><a href="{{ route('register') }}">Register</a></li>
+            @endguest
+
+            @auth
+                <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                <li>
+                    <form method="POST" action="{{ route('logout') }}" class="nav-form">
+                        @csrf
+                        <button type="submit" class="nav-logout">Logout ({{ Auth::user()->name }})</button>
+                    </form>
+                </li>
+            @endauth
         </ul>
 
         <button id="themeBtn" type="button">Change Theme</button>

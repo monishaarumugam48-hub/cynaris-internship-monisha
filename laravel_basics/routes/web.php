@@ -1,34 +1,47 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DbDemoController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\ArticleController;
-use App\Http\Controllers\DbDemoController;
-use App\Http\Controllers\PostController;
-
-// 1. GET  /                  home
+/* ---------- Public pages (Days 2 to 4) ---------- */
 Route::get('/', [PageController::class, 'home'])->name('home');
-
-// 2. GET  /about             about
 Route::get('/about', [PageController::class, 'about'])->name('about');
-
-// 3. GET  /courses           courses
 Route::get('/courses', [PageController::class, 'courses'])->name('courses');
 
-// 4. GET  /contact           contact form
 Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
-
-// 5. POST /contact           form submit
 Route::post('/contact', [ContactController::class, 'submit'])->name('contact.submit');
-
-// Extra (success page after the POST)
 Route::get('/contact/thanks', [ContactController::class, 'thanks'])->name('contact.thanks');
 
-// One line creates all 7 CRUD routes (index, create, store, show, edit, update, destroy)
 Route::resource('articles', ArticleController::class);
-
 Route::get('/db-demo', [DbDemoController::class, 'index'])->name('db.demo');
 
-Route::resource('posts', PostController::class);
+/* ---------- PROTECTED ROUTE 1 and 2: /dashboard and /profile ---------- */
+// 'verified' also requires the user to have verified their email
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
+    ->middleware(['auth', 'signed'])
+    ->name('verification.verify');    
+
+    /* ---------- PROTECTED ROUTE 3: blog management (/posts/create, edit, delete) ---------- */
+    // Registered BEFORE the public posts routes so /posts/create is not read as /posts/{post}
+    Route::resource('posts', PostController::class)->except(['index', 'show']);
+});
+
+// Anyone can read the blog
+Route::resource('posts', PostController::class)->only(['index', 'show']);
+
+/* ---------- Breeze: register, login, logout, password reset, email verification ---------- */
+require __DIR__ . '/auth.php';
