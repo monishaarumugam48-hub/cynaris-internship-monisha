@@ -23,6 +23,7 @@
                         <button type="submit" class="nav-logout">Logout ({{ Auth::user()->name }})</button>
                     </form>
                 </li>
+                            <li><a href="{{ route('api.demo') }}" @if (request()->routeIs('api.demo')) aria-current="page" @endif>API Demo</a></li>
             @endauth
         </ul>
 

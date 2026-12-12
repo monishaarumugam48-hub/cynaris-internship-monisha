@@ -1,88 +1,69 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
+use App\Http\Resources\PostResource;
 use App\Models\Post;
-use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Illuminate\Http\Response;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class PostController extends Controller
 {
-    /** GET /posts : paginated list with optional search */
-    public function index(Request $request): View
+    /** GET /api/posts?page=1&q=laravel&status=published  -> 200 */
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $title = 'Blog Posts';
         $search = trim((string) $request->query('q', ''));
+        $status = $request->query('status');
 
         $posts = Post::withCount('comments')
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($inner) use ($search) {
-                    $inner->where('title', 'like', "%{$search}%")
-                          ->orWhere('author', 'like', "%{$search}%");
-                });
-            })
+            ->when(in_array($status, ['draft', 'published'], true), fn ($query) => $query->where('status', $status))
+            ->when($search !== '', fn ($query) => $query->where('title', 'like', "%{$search}%"))
             ->latest()
-            ->paginate(6)          // 6 posts per page
-            ->withQueryString();   // keeps ?q=... when moving between pages
+            ->paginate(5)
+            ->withQueryString();
 
-        return view('posts.index', compact('title', 'posts', 'search'));
+        return PostResource::collection($posts);
     }
 
-    /** GET /posts/create */
-    public function create(): View
+    /** GET /api/posts/{post}  -> 200, or 404 if missing */
+    public function show(Post $post): PostResource
     {
-        $title = 'New Post';
+        $post->loadCount('comments')
+            ->load(['comments' => fn ($query) => $query->where('approved', true)->latest()]);
 
-        return view('posts.create', compact('title'));
+        return new PostResource($post);
     }
 
-    /** POST /posts : the Form Request validates BEFORE this method runs */
-    public function store(StorePostRequest $request): RedirectResponse
+    /** POST /api/posts  -> 201 Created, or 422 if invalid, or 401 without a token */
+    public function store(StorePostRequest $request): JsonResponse
     {
         $post = Post::create($request->validated());
+        $post->loadCount('comments');
 
-        return redirect()
-            ->route('posts.show', $post)
-            ->with('success', 'Post created successfully.');
+        return (new PostResource($post))
+            ->response()
+            ->setStatusCode(201)
+            ->header('Location', route('api.posts.show', $post));
     }
 
-    /** GET /posts/{post} : route model binding */
-    public function show(Post $post): View
-    {
-        $title = $post->title;
-        $post->load(['comments' => fn ($query) => $query->where('approved', true)->latest()]);
-
-        return view('posts.show', compact('title', 'post'));
-    }
-
-    /** GET /posts/{post}/edit */
-    public function edit(Post $post): View
-    {
-        $title = 'Edit Post';
-
-        return view('posts.edit', compact('title', 'post'));
-    }
-
-    /** PUT/PATCH /posts/{post} */
-    public function update(UpdatePostRequest $request, Post $post): RedirectResponse
+    /** PUT /api/posts/{post}  -> 200, 404, 422 or 401 */
+    public function update(UpdatePostRequest $request, Post $post): PostResource
     {
         $post->update($request->validated());
 
-        return redirect()
-            ->route('posts.show', $post)
-            ->with('success', 'Post updated successfully.');
+        return new PostResource($post->loadCount('comments'));
     }
 
-    /** DELETE /posts/{post} */
-    public function destroy(Post $post): RedirectResponse
+    /** DELETE /api/posts/{post}  -> 204 No Content, 404 or 401 */
+    public function destroy(Post $post): Response
     {
         $post->delete();
 
-        return redirect()
-            ->route('posts.index')
-            ->with('success', 'Post deleted.');
+        return response()->noContent();
     }
 }

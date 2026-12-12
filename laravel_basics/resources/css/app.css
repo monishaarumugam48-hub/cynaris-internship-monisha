@@ -1,3 +1,24 @@
+body {
+    background: white;
+    color: #222;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark-theme {
+    background: #121212;
+    color: white;
+}
+
+body.dark-theme a {
+    color: #90caf9;
+}
+
+body.dark-theme button {
+    background: #333;
+    color: white;
+}
+
+
 /* ---------- Day 3: Articles (CRUD) ---------- */
 .meta {
     color: var(--muted-color);
@@ -161,4 +182,33 @@ a.page-item:hover {
     background-color: #ffffff;
     color: #282a35;
     opacity: 1;
+}
+/* ---------- Week 4, Day 2: API demo ---------- */
+.api-log {
+    max-height: 22rem;
+    overflow: auto;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 1.5rem;
+}
+
+.error-list {
+    list-style: none;
+    color: #dc2626;
+    font-size: 0.9rem;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.card + .card.form-card,
+.form-card + .form-card {
+    margin-top: 1.25rem;
 }

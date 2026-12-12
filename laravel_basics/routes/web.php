@@ -20,6 +20,8 @@ Route::get('/contact/thanks', [ContactController::class, 'thanks'])->name('conta
 Route::resource('articles', ArticleController::class);
 Route::get('/db-demo', [DbDemoController::class, 'index'])->name('db.demo');
 
+Route::view('/api-demo', 'api-demo')->name('api.demo');
+
 /* ---------- PROTECTED ROUTE 1 and 2: /dashboard and /profile ---------- */
 // 'verified' also requires the user to have verified their email
 Route::get('/dashboard', function () {
@@ -31,9 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
-    ->middleware(['auth', 'signed'])
-    ->name('verification.verify');    
+require __DIR__.'/auth.php';  
 
     /* ---------- PROTECTED ROUTE 3: blog management (/posts/create, edit, delete) ---------- */
     // Registered BEFORE the public posts routes so /posts/create is not read as /posts/{post}
