@@ -25,4 +25,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('api.logout');
     Route::get('/user', fn (Request $request) => $request->user())->name('api.user');
+
+    Route::get('/user', [AuthController::class, 'me'])->name('api.user');
 });

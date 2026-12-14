@@ -34,6 +34,11 @@ class AuthController extends Controller
             'user' => ['id' => $user->id, 'name' => $user->name, 'email' => $user->email],
         ]);
     }
+        /** GET /api/user -> 200 (the logged-in user) */
+    public function me(Request $request): JsonResponse
+    {
+        return response()->json($request->user());
+    }
 
     /** POST /api/logout  -> 200 (deletes the token that was used) */
     public function logout(Request $request): JsonResponse
@@ -41,5 +46,6 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json(['message' => 'Logged out.']);
+
     }
 }

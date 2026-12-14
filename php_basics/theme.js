@@ -1,8 +1,13 @@
 (() => {
     "use strict";
 
-    const KEY = "phpBasics.theme";
+    const KEY = "laravelbasics.theme";
     const themeBtn = document.querySelector("#themeBtn");
+
+    if (!themeBtn) {
+        console.error("Theme button not found!");
+        return;
+    }
 
     const read = () => {
         try {
@@ -20,7 +25,7 @@
         }
     };
 
-    if (read() === "dark") {
+    if (read() === "dark") { 
         document.body.classList.add("dark-theme");
     }
 

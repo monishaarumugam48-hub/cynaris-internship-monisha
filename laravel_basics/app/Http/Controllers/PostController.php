@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Log;
 
 class PostController extends Controller
 {
@@ -49,7 +50,11 @@ class PostController extends Controller
             ->response()
             ->setStatusCode(201)
             ->header('Location', route('api.posts.show', $post));
+
+                    Log::info('Post created', ['post_id' => $post->id, 'user_id' => auth()->id()]);
     }
+
+          
 
     /** PUT /api/posts/{post}  -> 200, 404, 422 or 401 */
     public function update(UpdatePostRequest $request, Post $post): PostResource
@@ -57,7 +62,10 @@ class PostController extends Controller
         $post->update($request->validated());
 
         return new PostResource($post->loadCount('comments'));
+
+                Log::warning('Post deleted', ['post_id' => $post->id, 'title' => $post->title, 'user_id' => auth()->id()]);
     }
+
 
     /** DELETE /api/posts/{post}  -> 204 No Content, 404 or 401 */
     public function destroy(Post $post): Response

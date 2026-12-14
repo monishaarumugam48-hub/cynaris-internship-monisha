@@ -11,9 +11,9 @@ class RegistrationTest extends TestCase
 
     public function test_registration_screen_can_be_rendered(): void
     {
-        $response = $this->get('/register');
+        $this->withoutVite();
 
-        $response->assertStatus(200);
+        $this->get('/register')->assertStatus(200);
     }
 
     public function test_new_users_can_register(): void
@@ -21,6 +21,7 @@ class RegistrationTest extends TestCase
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'phone' => '9876543210',
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
