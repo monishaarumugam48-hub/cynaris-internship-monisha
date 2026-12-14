@@ -7,6 +7,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DebugController;
 
 /* ---------- Public pages (Days 2 to 4) ---------- */
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -33,6 +34,11 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // Debug-only page: never registered in production
+if (! app()->isProduction()) {
+    Route::get('/debug/report', [DebugController::class, 'report'])->name('debug.report');
+}
+
 require __DIR__.'/auth.php';  
 
     /* ---------- PROTECTED ROUTE 3: blog management (/posts/create, edit, delete) ---------- */
@@ -45,3 +51,7 @@ Route::resource('posts', PostController::class)->only(['index', 'show']);
 
 /* ---------- Breeze: register, login, logout, password reset, email verification ---------- */
 require __DIR__ . '/auth.php';
+
+Route::view('/dashboard', 'dashboard')
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');

@@ -1,56 +1,42 @@
-# Cynaris Internship - Monisha
+# 🎉 Trivia Quiz App (Cynaris Internship – Monisha)
 
-## About
-This repository contains my internship tasks and daily activities.
+**A responsive, API‑driven quiz application built with vanilla HTML, CSS & JavaScript.**  
+Live demo 👉 https://monishaarumugam48.github.io/cynaris-internship/quiz_app/
 
-## Technologies Used
-- HTML
-- CSS
-- JavaScript
-- Advanced CSS
-- Git
-- GitHub
+![Quiz App Screenshot](![alt text](image.png)) <!-- Add a real screenshot or GIF -->
 
-## Internship Tasks
-- HTML structure
-- CSS styling
-- JavaScript functionality
-- Git and GitHub workflow
-- Responsive design
-- Git workflow
-- Responsive Design 
-- JavaScript Fundamentals
-- DOM Manipulation
-- TODO task
+--- 
 
-## Author
-Monisha
+## 👩‍💻 About Me
+I’m **Monisha A**, a Full‑Stack Development Intern (Nov 2026 – Feb 2027) at Cynaris. This repo hosts all my weekly internship tasks, including the mini‑project shown below.
 
+> *Find my 360° Assessment report in the Cynaris portal → **Dashboard → 360° Assessment**.*
 
-## Week 2, Day 5: Frontend Mini Project – Trivia Quiz App
+--- 
 
-A responsive quiz app that loads live questions from the [Open Trivia DB API](https://opentdb.com/).
+## ✨ Features
+- 🎯 **Category, difficulty & question count** selector
+- 📡 **Live questions** fetched from the [Open Trivia DB API](https://opentdb.com/)
+- ⏱️ **15‑second timer** with progress bar
+- 📈 **Live score** & instant answer feedback
+- 🌗 **Dark / Light theme** persisted via `localStorage`
+- 🛡️ **Robust error handling** (network failures, empty results, API rate‑limit cooldown)
+- 📱 **Mobile‑first, fully responsive** using CSS Grid + Flexbox
+- 💾 **Best‑score storage** in `localStorage`
 
-**🔗 Live demo:** https://YOUR-monishaarumugam48-hub.github.io/YOUR-REPO/quiz_app/
+--- 
 
-### Features
-- Choose a category, difficulty and number of questions
-- Questions loaded with `fetch()` and `async/await`
-- 15-second timer, progress bar, live score and answer feedback
-- Best score and theme saved with `localStorage`
-- Dark / light theme
-- Error handling: network failure, no questions found, API rate limit (5-second cooldown + automatic retry)
-- Fully responsive (mobile-first, CSS Grid + Flexbox)
+## 🛠️ Tech Stack
+| Front‑end | Styling | Data | DevOps |
+|-----------|---------|------|--------|
+| HTML5 | CSS3 (Grid, Flexbox, Variables) | Open Trivia DB (REST) | GitHub Pages (static hosting) |
+| JavaScript (ES6+) | Media Queries | `fetch()` + `async/await` | Git workflow (feature branches, PRs) |
 
-### Tech
-HTML5, CSS3 (Grid, Flexbox, media queries, CSS variables), JavaScript ES6+, Open Trivia DB API, GitHub Pages
+--- 
 
+## 🚀 Getting Started Locally
 
-### How to run locally
-Open `quiz_app/index.html` in a browser.
-
-### What I learned
-- Handling API response codes and rate limits
-- Rendering API data safely with `textContent`
-- Combining Grid and Flexbox in one responsive layout
-- Deploying a static site to GitHub Pages
+1. **Clone the repo**  
+   ```bash
+   git clone https://github.com/monishaarumugam48/cynaris-internship.git
+   cd cynaris-internship/quiz_app

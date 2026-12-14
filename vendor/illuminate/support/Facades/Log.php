@@ -2,6 +2,8 @@
 
 namespace Illuminate\Support\Facades;
 
+Log::debug('Adding views', ['id' => $post->id, 'status' => $post->status, 'views' => $post->views]);
+
 /**
  * @method static \Psr\Log\LoggerInterface build(array $config)
  * @method static \Psr\Log\LoggerInterface stack(array $channels, string|null $channel = null)
