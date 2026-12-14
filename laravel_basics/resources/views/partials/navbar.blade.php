@@ -13,6 +13,7 @@
                                                             @guest
                 <li><a href="{{ route('login') }}">Login</a></li>
                 <li><a href="{{ route('register') }}">Register</a></li>
+                            <li><a href="{{ route('jobs.index') }}" @if (request()->routeIs('jobs.index', 'jobs.show')) aria-current="page" @endif>Jobs</a></li>
             @endguest
 
             @auth
@@ -24,6 +25,8 @@
                     </form>
                 </li>
                             <li><a href="{{ route('api.demo') }}" @if (request()->routeIs('api.demo')) aria-current="page" @endif>API Demo</a></li>
+                                        <li><a href="{{ route('jobs.mine') }}" @if (request()->routeIs('jobs.mine')) aria-current="page" @endif>My Jobs</a></li>
+                <li><a href="{{ route('applications.index') }}" @if (request()->routeIs('applications.index')) aria-current="page" @endif>Applied</a></li>                          
             @endauth
         </ul>
 

@@ -1,14 +1,10 @@
-@extends('layouts.app')
+@extends('layouts.site')
 
-@section('title', 'Edit Post')
+@section('title', 'Post a Job')
 @section('heading', $title)
 
 @section('content')
     <div class="card form-card">
-        @include('posts._form', [
-            'action' => route('posts.update', $post),
-            'method' => 'PUT',
-            'button' => 'Update Post',
-        ])
+        @include('jobs._form', ['action' => route('jobs.store'), 'method' => 'POST', 'button' => 'Post job'])
     </div>
 @endsection

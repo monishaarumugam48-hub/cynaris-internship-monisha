@@ -212,3 +212,21 @@ button:disabled {
 .form-card + .form-card {
     margin-top: 1.25rem;
 }
+
+/* ---------- Capstone: Job Board ---------- */
+.badge-type        { background-color: #2563eb; }
+.badge-open        { background-color: #16a34a; }
+.badge-closed      { background-color: #6b7280; }
+.badge-pending     { background-color: #d97706; }
+.badge-shortlisted { background-color: #16a34a; }
+.badge-rejected    { background-color: #dc2626; }
+
+.search-form select {
+    width: auto;
+    min-width: 9rem;
+}
+
+.applicant {
+    border-left: 4px solid var(--primary-color);
+    margin-bottom: 0.8rem;
+}
