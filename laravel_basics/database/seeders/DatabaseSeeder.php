@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
         $php = Category::firstOrCreate(['name' => 'PHP']);
         $frontend = Category::firstOrCreate(['name' => 'Frontend']);
 
+                $this->call(JobBoardSeeder::class);
+
         $articles = [
             [$laravel, 'Understanding MVC in Laravel', 'published',
                 'MVC splits an application into Model, View and Controller so each part has one job.'],
@@ -23,6 +25,7 @@ class DatabaseSeeder extends Seeder
                 'Flash data is stored in the session for one request, which is perfect for success messages.'],
             [$frontend, 'Responsive Layouts with Grid', 'published',
                 'CSS Grid makes it easy to move from one column on phones to three on desktops.'],
+                        
         ];
 
         foreach ($articles as [$category, $title, $status, $body]) {
