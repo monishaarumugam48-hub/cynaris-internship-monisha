@@ -38,16 +38,16 @@ class JobListing extends Model
     }
 
     /** Search and filters used by the web page and the API */
-    public function scopeFilterBy(Builder $query, array $filters): Builder
+        public function scopeFilterBy(Builder $query, array $filters): Builder
     {
         return $query
             ->when($filters['q'] ?? null, function ($query, $term) {
                 $query->where(function ($inner) use ($term) {
-                    $inner->where('title', 'like', "%{$term}%")
-                          ->orWhere('company', 'like', "%{$term}%");
+                    $inner->whereLike('title', "%{$term}%")
+                          ->orWhereLike('company', "%{$term}%");
                 });
             })
             ->when($filters['type'] ?? null, fn ($query, $type) => $query->where('type', $type))
-            ->when($filters['location'] ?? null, fn ($query, $place) => $query->where('location', 'like', "%{$place}%"));
+            ->when($filters['location'] ?? null, fn ($query, $place) => $query->whereLike('location', "%{$place}%"));
     }
 }
